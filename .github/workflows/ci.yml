@@ -14,7 +14,7 @@ concurrency:
 
 env:
   JAVA_VERSION: '25'
-  NODE_VERSION: '24'
+  NODE_VERSION: '26'
 
 jobs:
   # ─── Backend ────────────────────────────────────────────────────────────────
@@ -27,7 +27,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: radar_test
           POSTGRES_USER: radar
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up Java ${{ env.JAVA_VERSION }}
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: temurin
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: temurin
@@ -80,7 +80,7 @@ jobs:
       - name: OWASP Dependency Check
         if: ${{ env.NVD_API_KEY != '' }}
         run: |
-          mvn org.owasp:dependency-check-maven:13.0.0:check \
+          mvn org.owasp:dependency-check-maven:13.1.0:check \
             -DnvdApiKey="$NVD_API_KEY" \
             -DfailBuildOnCVSS=9 \
             -DskipTestScope=true \
@@ -92,7 +92,7 @@ jobs:
         run: echo "NVD_API_KEY is not configured; Trivy remains the blocking dependency scan."
 
       - name: Trivy container scan
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: backend
@@ -139,10 +139,10 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build backend image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./backend
           push: false
@@ -151,7 +151,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Build frontend image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./frontend
           push: false

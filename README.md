@@ -45,9 +45,9 @@ Upgrade Pad:
 
 | Laag        | Technologie                          |
 |-------------|--------------------------------------|
-| Backend     | Java 25, Spring Boot 4.1, Spring AI 2.0 |
+| Backend     | Java 25, Spring Boot 4.2, Spring AI 2.1 |
 | AI          | OpenAI GPT-4o via Spring AI          |
-| Database    | PostgreSQL 16 + Flyway migrations    |
+| Database    | PostgreSQL 18 + Flyway migrations    |
 | Frontend    | Angular 22, Signals, Material        |
 | Observability | OpenTelemetry + Jaeger             |
 | CI/CD       | GitHub Actions + Dependabot          |
@@ -165,7 +165,7 @@ CREATE TABLE scan_finding (
 
 ```
 ┌─────────────────┐    ┌──────────────────────────────────┐
-│   Angular 22    │    │         Spring Boot 4.1          │
+│   Angular 22    │    │         Spring Boot 4.2          │
 │   (Signals)     │◄──►│                                  │
 │   (Zoneless)    │    │  ScanController                  │
 └─────────────────┘    │  ├── ScanService                 │
